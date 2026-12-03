@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, mi amor</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Serif elegante) + Plus Jakarta Sans (Minimalista) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF9F6',
+                        beige: '#F3EFEA',
+                        blush: '#F5E6E8',
+                        blushDark: '#E6D0D3',
+                        warmGray: '#5C5855',
+                        softGray: '#8E8884',
+                        paper: '#FFFFFF',
+                        borderSoft: '#EAE5DF',
+                        coffee: '#4A3525',
+                        coffeeDark: '#3B281B',
+                        coffeeSoft: '#6B513E',
+                        coffeeLight: '#D8C8B8'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y animaciones suaves */
+        body {
+            background-color: #FAF9F6;
+            color: #5C5855;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Textura sutil tipo papel de algodón para la carta */
+        .paper-card {
+            background-color: #FFFFFF;
+            background-image: radial-gradient(#EAE5DF 0.45px, transparent 0.45px);
+            background-size: 16px 16px;
+            box-shadow: 0 10px 40px -15px rgba(74, 53, 37, 0.08);
+        }
+
+        /* Animación de entrada suave al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Estilo para elementos editables cuando el modo edición está activo */
+        body.edit-mode [contenteditable="true"] {
+            outline: 1px dashed #B59984;
+            background-color: rgba(245, 230, 232, 0.25);
+            border-radius: 6px;
+            padding: 2px 6px;
+            transition: all 0.2s ease;
+        }
+
+        body.edit-mode [contenteditable="true"]:focus {
+            outline: 1.5px solid #4A3525;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Ocultar controles de edición cuando no está activo el modo edición */
+        body:not(.edit-mode) .edit-only {
+            display: none !important;
+        }
+
+        /* Animación de pétalos / destellos al enviar abrazo */
+        @keyframes floatDown {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .petal {
+            position: fixed;
+            top: -5vh;
+            pointer-events: none;
+            z-index: 50;
+            animation: floatDown linear forwards;
+        }
+
+        /* Animación continua de corazoncitos chiquitos flotando hacia arriba */
+        @keyframes floatHeartUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.75) rotate(-6deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: var(--heart-opacity, 0.45);
+            }
+            50% {
+                transform: translateY(-52vh) translateX(var(--sway-x, 14px)) scale(1) rotate(6deg);
+            }
+            85% {
+                opacity: var(--heart-opacity, 0.45);
+            }
+            100% {
+                transform: translateY(-108vh) translateX(calc(var(--sway-x, 14px) * -0.6)) scale(0.85) rotate(-4deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            bottom: -24px;
+            pointer-events: none;
+            z-index: 25;
+            animation: floatHeartUp ease-in-out forwards;
+            will-change: transform, opacity;
+        }
+
+        /* Animación de stickers chiquitos flotando en los márgenes laterales del fondo */
+        @keyframes floatStickerUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(-6deg) scale(0.85);
+                opacity: 0;
+            }
+            12% {
+                opacity: 0.92;
+            }
+            50% {
+                transform: translateY(-54vh) translateX(var(--sway-x, 10px)) rotate(6deg) scale(1);
+            }
+            88% {
+                opacity: 0.92;
+            }
+            100% {
+                transform: translateY(-112vh) translateX(calc(var(--sway-x, 10px) * -0.5)) rotate(-5deg) scale(0.9);
+                opacity: 0;
+            }
+        }
+
+        .floating-sticker {
+            position: fixed;
+            bottom: -75px;
+            pointer-events: none;
+            z-index: 5; /* Detrás del contenido y tarjetas para nunca tapar letras */
+            animation: floatStickerUp ease-in-out forwards;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 4px 10px rgba(74, 53, 37, 0.14));
+        }
+
+        /* Parpadeo suave de la llama de la vela */
+        @keyframes candleFlicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+            50% { transform: scale(1.08) rotate(2deg); opacity: 1; }
+        }
+
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: candleFlicker 2.2s infinite ease-in-out;
+        }
+
+        /* Personalización sutil de scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF9F6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D8C8B8;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-coffeeDark">
+
+    <!-- Contenedor de stickers flotantes en los márgenes laterales del fondo (z-index bajo para no cubrir letras) -->
+    <div id="floating-stickers-container" class="fixed inset-0 pointer-events-none overflow-hidden z-[5]"></div>
+
+    <!-- Contenedor de corazoncitos flotantes ambientales -->
+    <div id="floating-hearts-container" class="fixed inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+    <!-- Contenedor de pétalos/destellos flotantes -->
+    <div id="petals-container"></div>
+
+    <!-- Notificación flotante minimalista (Toast) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-coffeeDark/95 backdrop-blur-md border border-coffeeSoft/40 text-cream px-5 py-2.5 rounded-full shadow-md text-xs tracking-wide opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush"></i>
+        <span id="toast-message">Mensaje actualizado</span>
+    </div>
+    
+    </div>
+
+    <!-- Panel superior de ayuda en Modo Edición -->
+    <div id="edit-banner" class="edit-only sticky top-0 z-30 bg-coffeeDark/95 backdrop-blur-md border-b border-coffeeSoft/40 px-4 py-3 text-xs text-cream">
+        <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <i data-lucide="edit-3" class="w-4 h-4 text-blush"></i>
+                <span><strong>Modo Edición activo:</strong> Haz clic en cualquier texto para editarlo, o sube tus fotos, video y música.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <label class="cursor-pointer bg-coffee hover:bg-coffeeSoft text-cream border border-coffeeLight/30 px-3 py-1.5 rounded-full transition flex items-center gap-1.5" title="Cargar stickers flotantes sin fondo">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-blush"></i>
+                    <span>Stickers flotantes</span>
+                    <input type="file" accept="image/*" multiple class="hidden" onchange="handleStickersUpload(event)">
+                </label>
+                <button onclick="downloadCustomizedHTML()" class="bg-cream hover:bg-white text-coffeeDark px-3.5 py-1.5 rounded-full transition flex items-center gap-1.5 shadow-2xs font-medium">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Guardar archivo</span>
+                </button>
+                <button onclick="toggleEditMode()" class="bg-coffeeSoft text-cream border border-coffeeLight/30 px-3.5 py-1.5 rounded-full hover:bg-coffee transition">
+                    Listo (Vista previa)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         1. HERO / ENCABEZADO MINIMALISTA DE CUMPLEAÑOS
+    ====================================================================== -->
+    <header class="min-h-[90vh] flex flex-col items-center justify-center text-center px-6 py-20 relative z-10">
+        <!-- Detalle decorativo superior en tono café -->
+        <div class="w-px h-12 bg-gradient-to-b from-transparent to-coffee/40 mb-6"></div>
+
+        <!-- Insignia de Cumpleaños en Café Oscuro + Ícono Line-Art de Pastel con Vela -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-coffee text-cream border border-coffeeDark/20 shadow-2xs mb-7">
+            <svg class="w-4 h-4 text-blush shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- Llama de la vela -->
+                <path class="candle-flame" d="M12 2.5c.8 1.1 1.3 1.9 1.3 2.7a1.3 1.3 0 1 1-2.6 0c0-.8.5-1.6 1.3-2.7z" fill="currentColor" fill-opacity="0.35"/>
+                <!-- Vela -->
+                <line x1="12" y1="6.8" x2="12" y2="10"/>
+                <!-- Pastel minimalista -->
+                <rect x="4" y="10" width="16" height="10" rx="2.5"/>
+                <path d="M4 14.5c1.5 1 2.5 1 4 0s2.5-1 4 0 2.5 1 4 0 2.5-1 4 0"/>
+            </svg>
+            <span class="editable-text text-[11px] uppercase tracking-[0.24em] font-normal" data-key="hero-badge">
+                Feliz Cumpleaños, Mi Amor
+            </span>
+        </div>
+
+        <p class="editable-text text-xs uppercase tracking-[0.28em] text-coffeeSoft mb-3 font-normal" data-key="hero-date">
+            Celebrando el día más bonito del año
+        </p>
+
+        <h1 class="editable-text font-serif text-4xl sm:text-6xl md:text-7xl font-normal text-coffeeDark tracking-tight leading-[1.15] max-w-3xl mb-6" data-key="hero-title">
+            Para ti, en tu cumpleaños
+        </h1>
+
+        <p class="editable-text text-sm sm:text-base text-softGray font-light max-w-md leading-relaxed mb-12" data-key="hero-subtitle">
+            Un pequeño detalle hecho con todo mi cariño para celebrar tu vida y recordarte lo mucho que significas para mí.
+        </p>
+
+        <a href="#carta" class="group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-coffee hover:bg-coffeeDark text-xs uppercase tracking-[0.2em] text-cream transition-all duration-500 shadow-sm">
+            <span>Leer mi carta</span>
+            <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-blush group-hover:translate-y-0.5 transition-transform"></i>
+        </a>
+
+        <!-- Línea decorativa inferior -->
+        <div class="w-px h-14 bg-gradient-to-t from-transparent to-coffee/30 mt-16"></div>
+    </header>
+
+    <!-- =====================================================================
+         2. LA CARTA (ESTILO PAPEL DE ALGODÓN CON ACENTOS CAFÉ)
+    ====================================================================== -->
+    <section id="carta" class="py-16 sm:py-24 px-5 sm:px-8 relative z-10">
+        <div class="max-w-2xl mx-auto reveal">
+            <div class="paper-card border border-coffeeLight/60 rounded-2xl p-8 sm:p-14 md:p-16 relative">
+                <!-- Pequeño emblema minimalista en café y rosa tenue -->
+                <div class="flex justify-center mb-8">
+                    <div class="w-11 h-11 rounded-full bg-blush/60 border border-coffeeLight/50 flex items-center justify-center text-coffee">
+                        <i data-lucide="heart" class="w-4 h-4 stroke-[1.6]"></i>
+                    </div>
+                </div>
+
+                <!-- Encabezado de la carta -->
+                <div class="text-center mb-10">
+                    <span class="editable-text font-serif italic text-xl sm:text-2xl text-coffeeSoft" data-key="letter-salutation">
+                        Mi amor,
+                    </span>
+                </div>
+
+                <!-- Cuerpo de la carta (Editable directamente) -->
+                <div class="editable-text space-y-5 text-sm sm:text-[15px] text-warmGray font-light leading-[1.95] text-left sm:text-justify" data-key="letter-body">
+                    <p>
+                        Hoy es un día muy especial porque celebramos tu vida, y quería regalarte un espacio tranquilo donde quedaran guardadas algunas de las razones por las que te quiero tanto. A veces los días pasan rápido y no nos detenemos lo suficiente a decir lo importante que es tener a alguien como tú al lado.
+                    </p>
+                    <p>
+                        Gracias por tu amor, por la calma que traes a mis días, por tu sonrisa y por cada momento compartido, desde los más simples hasta los más inolvidables. Contigo he aprendido que los mejores instantes no necesitan grandes adornos, solo tu compañía.
+                    </p>
+                    <p>
+                        En este nuevo año de vida deseo que la felicidad te abrace con cosas bonitas, que sigas cumpliendo cada uno de tus sueños y que nunca olvides lo profundamente amada y admirada que eres. Bienvenida al segundo escalón bb jajaja.
+                    </p>
+                    <p>
+                        Feliz cumpleaños mi amor.
+                    </p>
+                </div>
+
+                <!-- Firma -->
+                <div class="mt-12 pt-8 border-t border-coffeeLight/50 flex flex-col items-end text-right">
+                    <p class="editable-text text-xs uppercase tracking-[0.2em] text-coffeeSoft mb-1" data-key="letter-closing">
+                        Con cariño,
+                    </p>
+                    <p class="editable-text font-serif italic text-2xl text-coffeeDark" data-key="letter-signature">
+                         - AP ♥
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         2.5 SECCIÓN ESPECIAL DE DESEOS DE CUMPLEAÑOS (TONO CAFÉ OSCURO ACOGEDOR)
+    ====================================================================== -->
+    <section id="deseos-cumple" class="py-12 sm:py-16 px-5 sm:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto reveal">
+            <div class="bg-coffeeDark text-cream rounded-3xl p-8 sm:p-12 md:p-14 border border-coffeeSoft/40 shadow-sm relative overflow-hidden">
+                <!-- Detalle decorativo sutil de fondo -->
+                <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-coffeeSoft/20 pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-44 h-44 rounded-full bg-blush/5 pointer-events-none"></div>
+
+                <div class="relative z-10 text-center max-w-xl mx-auto mb-10">
+                    <!-- Ícono minimalista de pastel / vela -->
+                    <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-coffee border border-coffeeLight/25 text-blush mb-4">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path class="candle-flame" d="M12 2.5c.8 1.1 1.3 1.9 1.3 2.7a1.3 1.3 0 1 1-2.6 0c0-.8.5-1.6 1.3-2.7z" fill="currentColor" fill-opacity="0.35"/>
+                            <line x1="12" y1="6.8" x2="12" y2="10"/>
+                            <rect x="4" y="10" width="16" height="10" rx="2.5"/>
+                            <path d="M4 14.5c1.5 1 2.5 1 4 0s2.5-1 4 0 2.5 1 4 0 2.5-1 4 0"/>
+                        </svg>
+                    </div>
+                    <p class="text-[11px] uppercase tracking-[0.26em] text-coffeeLight mb-2">Un brindis por tu nueva vuelta al sol</p>
+                    <h2 class="editable-text font-serif text-3xl sm:text-4xl font-normal text-cream mb-3" data-key="bday-wishes-title">
+                        Mis deseos para ti este año
+                    </h2>
+                    <p class="editable-text text-xs sm:text-sm text-coffeeLight/90 font-light" data-key="bday-wishes-subtitle">
+                        Tres cosas que deseo con el corazón que nunca te falten en este nuevo capítulo.
+                    </p>
+                </div>
+
+                <!-- 3 Tarjetas minimalistas de deseos de cumpleaños -->
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-coffee/80 border border-coffeeLight/20 rounded-2xl p-6 text-center">
+                        <span class="font-serif italic text-xl text-blush block mb-2">Calma y Alegría</span>
+                        <p class="editable-text text-xs sm:text-[13px] text-cream/90 font-light leading-relaxed" data-key="bday-wish-1">
+                            Que cada mañana te regale paz en el corazón y motivos sencillos para sonreír.
+                        </p>
+                    </div>
+
+                    <div class="bg-coffee/80 border border-coffeeLight/20 rounded-2xl p-6 text-center">
+                        <span class="font-serif italic text-xl text-blush block mb-2">Sueños cumplidos</span>
+                        <p class="editable-text text-xs sm:text-[13px] text-cream/90 font-light leading-relaxed" data-key="bday-wish-2">
+                            Que todo aquello que anhelas se haga realidad y yo pueda aplaudir cada logro a tu lado.
+                        </p>
+                    </div>
+
+                    <div class="bg-coffee/80 border border-coffeeLight/20 rounded-2xl p-6 text-center">
+                        <span class="font-serif italic text-xl text-blush block mb-2">Nosotras siempre</span>
+                        <p class="editable-text text-xs sm:text-[13px] text-cream/90 font-light leading-relaxed" data-key="bday-wish-3">
+                            Que sigamos sumando recuerdos, cafés juntas, abrazos largos y muchos cumpleaños más.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. GALERÍA DE RECUERDOS ("NUESTROS MOMENTOS") 
+    ====================================================================== -->
+    <section id="recuerdos" class="py-16 sm:py-24 px-5 sm:px-8 bg-beige/45 border-y border-coffeeLight/40 relative z-10">
+        <div class="max-w-5xl mx-auto">
+            <!-- Título de sección -->
+            <div class="text-center max-w-lg mx-auto mb-14 reveal">
+                <p class="text-xs uppercase tracking-[0.25em] text-coffeeSoft mb-3">Momentos eternos</p>
+                <h2 class="editable-text font-serif text-3xl sm:text-4xl font-normal text-coffeeDark mb-3" data-key="gallery-title">
+                    Nuestra Historia en Fotos
+                </h2>
+                <p class="editable-text text-xs sm:text-sm text-softGray font-light" data-key="gallery-subtitle">
+                    Pequeñas partes de nuestra historia que se volverán en una eternidad de recuerdos.
+                </p>
+            </div>
+
+            <!-- Cuadrícula Editorial / Polaroid Minimalista (6 tarjetas) -->
+            <!-- NOTA: Si editas el código directamente, puedes reemplazar los src="https://placehold.co/..." por la ruta de tus fotos (ej. "fotos/foto1.jpg") -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
+                
+                <!-- Tarjeta 1 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-1" src="IMG/photo-img-1.jpg" alt="Recuerdo 1" onerror="this.src='https://placehold.co/600x750/F5E6E8/5C5855?text=Recuerdo+1'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <!-- Botón para subir foto real -->
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-1')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-1">
+                        “Tu sonrisa sigue siendo mi lugar favorito en el mundo.”
+                    </p>
+                </article>
+
+                <!-- Tarjeta 2 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-2" src="IMG/photo-img-2.jpg" alt="Recuerdo 2" onerror="this.src='https://placehold.co/600x750/F3EFEA/5C5855?text=Recuerdo+2'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-2')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-2">
+                        “Cualquier día común se vuelve bonito cuando estoy contigo.”
+                    </p>
+                </article>
+
+                <!-- Tarjeta 3 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-3" src="IMG/photo-img-3.jpg" alt="Recuerdo 3" onerror="this.src='https://placehold.co/600x750/FAF9F6/5C5855?text=Recuerdo+3'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-3')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-3">
+                        “Gracias por abrazarme tan bonito y hacerme sentir en casa.”
+                    </p>
+                </article>
+
+                <!-- Tarjeta 4 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-4" src="IMG/photo-img-4.jpg" alt="Recuerdo 4" onerror="this.src='https://placehold.co/600x750/F3EFEA/5C5855?text=Recuerdo+4'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-4')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-4">
+                        “Amo verte feliz.”
+                    </p>
+                </article>
+
+                <!-- Tarjeta 5 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-5" src="IMG/photo-img-5.jpg" alt="Recuerdo 5" onerror="this.src='https://placehold.co/600x750/F5E6E8/5C5855?text=Recuerdo+5'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-5')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-5">
+                        “Me encanta la forma en la que me miras.”
+                    </p>
+                </article>
+
+                <!-- Tarjeta 6 -->
+                <article class="reveal bg-white p-4 pb-6 rounded-2xl border border-borderSoft shadow-2xs hover:shadow-md transition-all duration-500 flex flex-col">
+                    <div class="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-cream mb-4 group">
+                        <img id="photo-img-6" src="IMG/photo-img-6.jpg" alt="Recuerdo 6" onerror="this.src='https://placehold.co/600x750/FAF9F6/5C5855?text=Recuerdo+6'" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <label class="edit-only absolute inset-0 bg-warmGray/35 backdrop-blur-[2px] flex flex-col items-center justify-center text-white cursor-pointer opacity-95 hover:opacity-100 transition">
+                            <div class="bg-white/95 text-warmGray px-4 py-2 rounded-full text-xs flex items-center gap-1.5 shadow-sm">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                <span>Cambiar foto</span>
+                            </div>
+                            <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 'photo-img-6')">
+                        </label>
+                    </div>
+                    <p class="editable-text font-serif italic text-lg text-coffeeDark text-center px-2 leading-snug" data-key="photo-caption-6">
+                        “Por muchos más capítulos juntas, siempre a tu lado.”
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. SECCIÓN DE VIDEO ESPECIAL CON MÚSICA
+    ====================================================================== -->
+    <section id="video-especial" class="py-16 sm:py-24 px-5 sm:px-8 relative z-10">
+        <div class="max-w-3xl mx-auto reveal">
+            <!-- Encabezado de sección -->
+            <div class="text-center max-w-lg mx-auto mb-12">
+                <p class="text-xs uppercase tracking-[0.25em] text-coffeeSoft mb-3">FELIZ CUMPLEAÑOS MI AMOR</p>
+                <h2 class="editable-text font-serif text-3xl sm:text-4xl font-normal text-coffeeDark mb-3" data-key="video-title">
+                    Un pequeño video para ti
+                </h2>
+                <p class="editable-text text-xs sm:text-sm text-softGray font-light" data-key="video-subtitle">
+                    Dale play y sube el volumen.
+                </p>
+            </div>
+
+            <!-- Marco Aesthetic del Video con borde café suave -->
+            <div class="bg-white p-4 sm:p-6 rounded-3xl border border-coffeeLight/60 shadow-sm">
+                <div class="relative w-full min-h-[300px] max-h-[80vh] flex items-center justify-center rounded-2xl overflow-hidden bg-beige/40 border border-borderSoft/50">
+                    
+                    <!-- Animación romántica minimalista por defecto (se oculta al subir un video real) -->
+                    <div id="default-video-stage" class="w-full h-full relative flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-cream via-beige to-blush/50">
+                        <canvas id="romantic-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+                        <div class="relative z-10 max-w-md">
+                            <p class="font-serif italic text-2xl sm:text-3xl text-coffeeDark mb-3" id="canvas-quote">
+                                “Eres mi casualidad más bonita.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Reproductor HTML5 para el video real de la pareja -->
+                    <!-- NOTA: Si editas el código directamente, quita la clase "hidden" de <video> y pon src="tu-video.mp4" -->
+                    <video id="custom-video-player" src="IMG/Video de Kathia.mp4" class="hidden w-full max-h-[80vh] object-contain rounded-2xl" controls playsinline onloadeddata="showCustomVideoPlayer()"></video>
+                </div>
+
+                <!-- Controles en Modo Edición para subir Video (.mp4) y Canción (.mp3) -->
+                <div class="edit-only mt-5 pt-5 border-t border-borderSoft flex flex-wrap items-center justify-center gap-3">
+                    <label class="cursor-pointer bg-cream hover:bg-blush/40 border border-coffeeLight text-coffeeDark px-4 py-2 rounded-full text-xs flex items-center gap-2 transition">
+                        <i data-lucide="video" class="w-3.5 h-3.5"></i>
+                        <span>Subir tu video corto (.mp4)</span>
+                        <input type="file" accept="video/*" class="hidden" onchange="handleVideoUpload(event)">
+                    </label>
+
+                    <label class="cursor-pointer bg-cream hover:bg-blush/40 border border-coffeeLight text-coffeeDark px-4 py-2 rounded-full text-xs flex items-center gap-2 transition">
+                        <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                        <span>Subir canción de fondo (.mp3)</span>
+                        <input type="file" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                    </label>
+                </div>
+
+                <!-- Pie de video -->
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 px-2 text-xs text-softGray">
+                    <span class="editable-text italic font-serif text-base text-coffeeDark" data-key="video-caption">
+                      Te amo bonita!
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PIE DE PÁGINA MINIMALISTA + DETALLE INTERACTIVO ("ENVIAR UN ABRAZO")
+    ====================================================================== -->
+    <footer class="py-16 px-6 text-center border-t border-coffeeLight/40 bg-cream relative z-10">
+        <div class="max-w-md mx-auto flex flex-col items-center">
+            <p class="editable-text font-serif italic text-2xl text-coffeeDark mb-2" data-key="footer-quote">
+                Feliz cumpleaños, mi amor. Te quiero hoy y siempre.
+            </p>
+            <p class="text-xs text-coffeeSoft font-light mb-8">
+                OJALÁ VERTE SONREIR SIEMPRE
+            </p>
+
+            <!-- Botón interactivo que libera pétalos pastel y corazoncitos suaves -->
+            <button onclick="sendHug()" class="group inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-coffee hover:bg-coffeeDark text-xs uppercase tracking-[0.2em] text-cream transition-all duration-300 shadow-sm active:scale-95">
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-blush fill-blush/40 group-hover:scale-110 transition-transform"></i>
+                <span>PÍCALE A ESTE BOTÓN</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: INTERACTIVIDAD, AUDIO SUAVE, CORAZONCITOS Y SUBIDA DE ARCHIVOS
+    ====================================================================== -->
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // -----------------------------------------------------------------
+        // 0. STICKERS FLOTANTES REALES SIN FONDO EN LOS MÁRGENES DEL FONDO
+        // -----------------------------------------------------------------
+        // Solo usa tus fotos reales (STICKER 1.jpg y STICKER 2.jpeg),
+        // recortando el fondo blanco y sombra exterior mediante Canvas.
+        const stickerSources = [
+            'IMG/STICKER 1.png',
+            'IMG/STICKER 2.png'
+        ];
+        let processedStickerDataUrls = [];
+        let hasCustomUploadedStickers = false;
+        let stickerSpawnerInterval = null;
+
+        /**
+         * Elimina el fondo blanco y el borde blanco/sombra exterior de cada sticker
+         * usando relleno por difusión (flood-fill) desde los bordes de la imagen,
+         * dejando únicamente al sujeto recortado con transparencia.
+         */
+        function removeWhiteStickerBackground(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = function () {
+                    try {
+                        const maxDim = 260;
+                        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * scale));
+                        const h = Math.max(1, Math.round(img.height * scale));
+
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+
+                        const imgData = ctx.getImageData(0, 0, w, h);
+                        const data = imgData.data;
+                        const visited = new Uint8Array(w * h);
+
+                        // Detecta píxeles claros y neutros (fondo blanco + sombra gris + borde blanco del sticker)
+                        const isBackgroundPixel = (idx) => {
+                            const r = data[idx];
+                            const g = data[idx + 1];
+                            const b = data[idx + 2];
+                            const maxC = Math.max(r, g, b);
+                            const minC = Math.min(r, g, b);
+                            const diff = maxC - minC;
+                            return maxC > 180 && diff < 28;
+                        };
+
+                        const stack = [];
+                        for (let x = 0; x < w; x++) {
+                            stack.push(x, (h - 1) * w + x);
+                        }
+                        for (let y = 0; y < h; y++) {
+                            stack.push(y * w, y * w + (w - 1));
+                        }
+
+                        while (stack.length > 0) {
+                            const pos = stack.pop();
+                            if (visited[pos]) continue;
+                            visited[pos] = 1;
+
+                            const idx = pos * 4;
+                            if (isBackgroundPixel(idx)) {
+                                data[idx + 3] = 0; // Hacer transparente
+                                const x = pos % w;
+                                const y = (pos / w) | 0;
+                                if (x > 0 && !visited[pos - 1]) stack.push(pos - 1);
+                                if (x < w - 1 && !visited[pos + 1]) stack.push(pos + 1);
+                                if (y > 0 && !visited[pos - w]) stack.push(pos - w);
+                                if (y < h - 1 && !visited[pos + w]) stack.push(pos + w);
+                            }
+                        }
+
+                        // Suavizado sutil de borde (1px de calado en el contorno recortado)
+                        const alphaCopy = new Uint8ClampedArray(w * h);
+                        for (let i = 0; i < w * h; i++) alphaCopy[i] = data[i * 4 + 3];
+                        for (let y = 1; y < h - 1; y++) {
+                            for (let x = 1; x < w - 1; x++) {
+                                const p = y * w + x;
+                                if (alphaCopy[p] > 0) {
+                                    const neighborsTransparent =
+                                        (alphaCopy[p - 1] === 0 ? 1 : 0) +
+                                        (alphaCopy[p + 1] === 0 ? 1 : 0) +
+                                        (alphaCopy[p - w] === 0 ? 1 : 0) +
+                                        (alphaCopy[p + w] === 0 ? 1 : 0);
+                                    if (neighborsTransparent >= 2) {
+                                        data[p * 4 + 3] = 110;
+                                    }
+                                }
+                            }
+                        }
+
+                        ctx.putImageData(imgData, 0, 0);
+                        resolve(canvas.toDataURL('image/png'));
+                    } catch (err) {
+                        resolve(src);
+                    }
+                };
+                img.onerror = function () {
+                    resolve(null);
+                };
+                img.src = src;
+            });
+        }
+
+        async function initFloatingStickers() {
+            // Intentar cargar STICKER 1.jpg y STICKER 2.jpeg desde la misma carpeta
+            const localLoaded = [];
+            for (const src of stickerSources) {
+                const cleanUrl = await removeWhiteStickerBackground(src);
+                if (cleanUrl) {
+                    localLoaded.push(cleanUrl);
+                }
+            }
+            if (localLoaded.length > 0 && !hasCustomUploadedStickers) {
+                processedStickerDataUrls = localLoaded;
+                const quickBtn = document.getElementById('quick-stickers-btn');
+                if (quickBtn) quickBtn.classList.add('hidden');
+                startFloatingStickers();
+            }
+        }
+
+        function spawnFloatingSticker(isBurst = false) {
+            const container = document.getElementById('floating-stickers-container');
+            if (!container || (!heartsEnabled && !isBurst) || processedStickerDataUrls.length === 0) return;
+
+            const img = document.createElement('img');
+            img.classList.add('floating-sticker');
+            img.alt = '';
+            img.setAttribute('aria-hidden', 'true');
+
+            const chosenSrc = processedStickerDataUrls[Math.floor(Math.random() * processedStickerDataUrls.length)];
+            img.src = chosenSrc;
+
+            // Tamaño chiquito (entre 44px y 62px)
+            const size = isBurst ? (Math.random() * 20 + 75) : (Math.random() * 20 + 70);
+
+            // Ubicar estrictamente en los márgenes laterales (izquierdo: 1%–10vw, derecho: 85%–94vw)
+            // para que nunca crucen sobre el área central donde aparecen las letras
+            const isLeftMargin = Math.random() < 0.5;
+            const leftVw = isLeftMargin
+                ? (Math.random() * 9 + 1)
+                : (Math.random() * 9 + 85);
+
+            const duration = isBurst ? (Math.random() * 3.5 + 6) : (Math.random() * 4.5 + 8.5);
+            const sway = (Math.random() - 0.5) * 14;
+
+            img.style.width = `${size}px`;
+            img.style.height = 'auto';
+            img.style.left = `${leftVw}vw`;
+            img.style.setProperty('--sway-x', `${sway}px`);
+            img.style.animationDuration = `${duration}s`;
+
+            container.appendChild(img);
+
+            setTimeout(() => {
+                img.remove();
+            }, duration * 1000);
+        }
+
+        function startFloatingStickers() {
+            if (stickerSpawnerInterval) clearInterval(stickerSpawnerInterval);
+            if (processedStickerDataUrls.length === 0) return;
+            spawnFloatingSticker(false);
+            setTimeout(() => spawnFloatingSticker(false), 1100);
+            setTimeout(() => spawnFloatingSticker(false), 2300);
+            stickerSpawnerInterval = setInterval(() => {
+                spawnFloatingSticker(false);
+            }, 2500);
+        }
+
+        async function handleStickersUpload(event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+
+            const newCleanUrls = [];
+            for (const file of files) {
+                const dataUrl = await new Promise((res) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => res(e.target.result);
+                    reader.readAsDataURL(file);
+                });
+                const cleanUrl = await removeWhiteStickerBackground(dataUrl);
+                if (cleanUrl) {
+                    newCleanUrls.push(cleanUrl);
+                }
+            }
+
+            if (newCleanUrls.length > 0) {
+                hasCustomUploadedStickers = true;
+                processedStickerDataUrls = newCleanUrls;
+                const quickBtn = document.getElementById('quick-stickers-btn');
+                if (quickBtn) quickBtn.classList.add('hidden');
+                const container = document.getElementById('floating-stickers-container');
+                if (container) container.innerHTML = '';
+                startFloatingStickers();
+                showToast('¡Tus fotos recortadas ya están flotando! ♥');
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 6. CORAZONCITOS CHIQUITOS FLOTANDO + BOTÓN "ENVIAR UN ABRAZO"
+        // -----------------------------------------------------------------
+        let heartsEnabled = true;
+        let heartSpawnerInterval = null;
+
+        function spawnTinyFloatingHeart(isBurst = false) {
+            const container = document.getElementById('floating-hearts-container');
+            if (!container || (!heartsEnabled && !isBurst)) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+
+            // Paleta tenue: rosa empolvado, café suave y crema cálido
+            const palette = [
+                { color: '#DFBCC2', opacity: 0.55 }, // Rosa tenue
+                { color: '#C9A992', opacity: 0.45 }, // Café latte suave
+                { color: '#6B513E', opacity: 0.30 }, // Café oscuro sutil
+                { color: '#E8D5C8', opacity: 0.60 }  // Beige cálido
+            ];
+            const chosen = palette[Math.floor(Math.random() * palette.length)];
+
+            const size = isBurst ? (Math.random() * 8 + 10) : (Math.random() * 6 + 8); // 8px a 14px (chiquitos)
+            const left = Math.random() * 96 + 2;
+            const duration = isBurst ? (Math.random() * 3.5 + 4.5) : (Math.random() * 5 + 7.5);
+            const sway = (Math.random() - 0.5) * 36;
+
+            heart.style.left = `${left}vw`;
+            heart.style.setProperty('--heart-opacity', isBurst ? Math.min(chosen.opacity + 0.25, 0.85) : chosen.opacity);
+            heart.style.setProperty('--sway-x', `${sway}px`);
+            heart.style.animationDuration = `${duration}s`;
+
+            heart.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${chosen.color}" xmlns="http://www.w3.org/2000/svg"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+            container.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+
+        function startFloatingHearts() {
+            if (heartSpawnerInterval) clearInterval(heartSpawnerInterval);
+            // Crear algunos iniciales suaves
+            for (let i = 0; i < 6; i++) {
+                setTimeout(() => spawnTinyFloatingHeart(false), i * 550);
+            }
+            heartSpawnerInterval = setInterval(() => {
+                spawnTinyFloatingHeart(false);
+            }, 1300);
+        }
+
+        function toggleFloatingHearts() {
+            heartsEnabled = !heartsEnabled;
+            const icon = document.getElementById('hearts-icon');
+            const container = document.getElementById('floating-hearts-container');
+            const stickersContainer = document.getElementById('floating-stickers-container');
+
+            if (heartsEnabled) {
+                icon.classList.add('fill-blushDark');
+                startFloatingHearts();
+                startFloatingStickers();
+                showToast('Corazoncitos y stickers flotantes activados');
+            } else {
+                icon.classList.remove('fill-blushDark');
+                if (heartSpawnerInterval) clearInterval(heartSpawnerInterval);
+                if (stickerSpawnerInterval) clearInterval(stickerSpawnerInterval);
+                if (container) container.innerHTML = '';
+                if (stickersContainer) stickersContainer.innerHTML = '';
+                showToast('Elementos flotantes pausados');
+            }
+        }
+
+        function sendHug() {
+            const container = document.getElementById('petals-container');
+            const colors = ['#F5E6E8', '#EBD5D8', '#D8C8B8', '#6B513E', '#FFFFFF'];
+
+            for (let i = 0; i < 24; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+
+                const size = Math.random() * 11 + 8;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 3.5 + 3.5;
+                const delay = Math.random() * 1.1;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                petal.style.left = `${left}vw`;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size * 1.25}px`;
+                petal.style.backgroundColor = color;
+                petal.style.borderRadius = '60% 40% 60% 40%';
+                petal.style.boxShadow = '0 2px 8px rgba(74, 53, 37, 0.08)';
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+
+                container.appendChild(petal);
+
+                setTimeout(() => {
+                    petal.remove();
+                }, (duration + delay) * 1000);
+            }
+
+            // Ráfaga extra de corazoncitos chiquitos subiendo
+            for (let j = 0; j < 14; j++) {
+                setTimeout(() => spawnTinyFloatingHeart(true), j * 110);
+            }
+
+            // Ráfaga extra de stickers chiquitos en los márgenes
+            for (let k = 0; k < 4; k++) {
+                setTimeout(() => spawnFloatingSticker(true), k * 350);
+            }
+
+            showToast('¡Feliz cumpleaños! Un abrazo enorme directo a tu corazón ♥');
+        }
+
+        // -----------------------------------------------------------------
+        // 1. ANIMACIONES DE ENTRADA AL HACER SCROLL (INTERSECTION OBSERVER)
+        // -----------------------------------------------------------------
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // -----------------------------------------------------------------
+        // 2. MODO EDICIÓN Y PERSISTENCIA EN LOCALSTORAGE
+        // -----------------------------------------------------------------
+        let isEditMode = false;
+
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle('edit-mode', isEditMode);
+
+            const editableElements = document.querySelectorAll('.editable-text');
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', isEditMode ? 'true' : 'false');
+            });
+
+            const editBtnText = document.getElementById('edit-btn-text');
+            if (isEditMode) {
+                editBtnText.textContent = 'Editando';
+                showToast('Modo edición activado. Toca cualquier texto o imagen.');
+            } else {
+                editBtnText.textContent = 'Personalizar';
+                saveTextsToLocalStorage();
+                showToast('Cambios guardados en vista previa.');
+            }
+        }
+
+        // Guardar automáticamente textos editados en localStorage
+        document.querySelectorAll('.editable-text').forEach(el => {
+            el.addEventListener('input', saveTextsToLocalStorage);
+        });
+
+        function saveTextsToLocalStorage() {
+            const data = {};
+            document.querySelectorAll('.editable-text').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (key) data[key] = el.innerHTML;
+            });
+            try {
+                localStorage.setItem('romantic_page_texts', JSON.stringify(data));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function loadSavedTexts() {
+            try {
+                const saved = localStorage.getItem('romantic_page_texts');
+                if (saved) {
+                    const data = JSON.parse(saved);
+                    document.querySelectorAll('.editable-text').forEach(el => {
+                        const key = el.getAttribute('data-key');
+                        if (key && data[key]) {
+                            el.innerHTML = data[key];
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn('Error al cargar textos guardados:', e);
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 3. SUBIDA DE FOTOS, VIDEO Y MÚSICA DESDE EL DISPOSITIVO
+        // -----------------------------------------------------------------
+        function handlePhotoUpload(event, imgId) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const imgEl = document.getElementById(imgId);
+                if (imgEl) {
+                    imgEl.src = e.target.result;
+                    showToast('Foto actualizada con éxito');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+        function showCustomVideoPlayer() {
+            const videoPlayer = document.getElementById('custom-video-player');
+            const defaultStage = document.getElementById('default-video-stage');
+            if (videoPlayer && defaultStage) {
+                videoPlayer.classList.remove('hidden');
+                defaultStage.classList.add('hidden');
+            }
+        }
+
+        function handleVideoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const videoUrl = URL.createObjectURL(file);
+            const videoPlayer = document.getElementById('custom-video-player');
+
+            videoPlayer.src = videoUrl;
+            showCustomVideoPlayer();
+            showToast('Video cargado correctamente');
+
+            // Sincronizar música de fondo si existe audio personalizado
+            videoPlayer.onplay = () => {
+                const customAudio = document.getElementById('custom-audio');
+                if (customAudio.src && customAudio.paused) {
+                    customAudio.play().catch(() => {});
+                    updateMusicUI(true);
+                }
+            };
+
+            showToast('Video cargado correctamente');
+        }
+        
+
+        // -----------------------------------------------------------------
+        // 4. MÚSICA AMBIENTAL SUAVE (WEB AUDIO API + SOPORTE MP3)
+        // -----------------------------------------------------------------
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let melodyInterval = null;
+
+        // Progresión de acordes arpegiados tipo caja de música / piano suave
+        const gentleNotes = [
+            261.63, 329.63, 392.00, 493.88, // Cmaj7
+            220.00, 261.63, 329.63, 392.00, // Am7
+            174.61, 220.00, 261.63, 349.23, // Fmaj7
+            196.00, 246.94, 293.66, 392.00  // G6
+        ];
+        let noteStep = 0;
+
+        function playSoftNote(freq) {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            // Envolvente muy suave y aterciopelada
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.18);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 2.5);
+        }
+
+        function startAmbientSynth() {
+            if (melodyInterval) clearInterval(melodyInterval);
+            playSoftNote(gentleNotes[noteStep % gentleNotes.length]);
+            noteStep++;
+            melodyInterval = setInterval(() => {
+                playSoftNote(gentleNotes[noteStep % gentleNotes.length]);
+                noteStep++;
+            }, 950);
+        }
+
+        function stopAmbientSynth() {
+            if (melodyInterval) {
+                clearInterval(melodyInterval);
+                melodyInterval = null;
+            }
+        }
+
+        function toggleMusic() {
+            const customAudio = document.getElementById('custom-audio');
+
+            if (hasCustomAudio && customAudio.src) {
+                if (customAudio.paused) {
+                    customAudio.play();
+                    updateMusicUI(true);
+                } else {
+                    customAudio.pause();
+                    updateMusicUI(false);
+                }
+                return;
+            }
+
+            if (!isMusicPlaying) {
+                startAmbientSynth();
+                updateMusicUI(true);
+            } else {
+                stopAmbientSynth();
+                updateMusicUI(false);
+            }
+        }
+
+        function playVideoWithMusic() {
+            if (!isMusicPlaying) {
+                toggleMusic();
+            }
+            showToast('Disfruta este momento con música suave ♥');
+        }
+
+        function updateMusicUI(playing, customTitle) {
+            isMusicPlaying = playing;
+            const label = document.getElementById('music-label');
+            const wrapper = document.getElementById('music-icon-wrapper');
+
+            if (playing) {
+                label.textContent = customTitle ? customTitle.slice(0, 18) : 'Sonando...';
+                wrapper.classList.add('animate-pulse', 'bg-blushDark');
+            } else {
+                label.textContent = customTitle ? customTitle.slice(0, 18) : 'Melodía suave';
+                wrapper.classList.remove('animate-pulse', 'bg-blushDark');
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 5. ANIMACIÓN ROMÁNTICA EN EL CANVAS DEL VIDEO POR DEFECTO
+        // -----------------------------------------------------------------
+        const romanticQuotes = [
+            "“Eres mi casualidad más bonita.”",
+            "“Contigo todo tiene más luz.”",
+            "“Gracias por existir en mi vida.”",
+            "“Te elegiría en todas mis vidas.”"
+        ];
+        let quoteIndex = 0;
+
+        setInterval(() => {
+            const quoteEl = document.getElementById('canvas-quote');
+            if (quoteEl && !document.getElementById('default-video-stage').classList.contains('hidden')) {
+                quoteEl.style.opacity = '0';
+                quoteEl.style.transition = 'opacity 0.8s ease';
+                setTimeout(() => {
+                    quoteIndex = (quoteIndex + 1) % romanticQuotes.length;
+                    quoteEl.textContent = romanticQuotes[quoteIndex];
+                    quoteEl.style.opacity = '1';
+                }, 800);
+            }
+        }, 4500);
+
+        function initRomanticCanvas() {
+            const canvas = document.getElementById('romantic-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const particles = Array.from({ length: 24 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 4 + 1.5,
+                dx: (Math.random() - 0.5) * 0.35,
+                dy: -Math.random() * 0.4 - 0.15,
+                alpha: Math.random() * 0.45 + 0.15
+            }));
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.dx;
+                    p.y += p.dy;
+
+                    if (p.y < -10) p.y = canvas.height + 10;
+                    if (p.x < -10) p.x = canvas.width + 10;
+                    if (p.x > canvas.width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(216, 178, 184, ${p.alpha})`;
+                    ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // -----------------------------------------------------------------
+        // 7. EXPORTAR HTML PERSONALIZADO LISTO PARA COMPARTIR
+        // -----------------------------------------------------------------
+        function downloadCustomizedHTML() {
+            // Salir temporalmente de modo edición para generar el HTML limpio
+            const wasEditing = isEditMode;
+            if (wasEditing) {
+                document.body.classList.remove('edit-mode');
+                document.querySelectorAll('.editable-text').forEach(el => el.setAttribute('contenteditable', 'false'));
+            }
+
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'para-ti-mi-amor.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            if (wasEditing) {
+                document.body.classList.add('edit-mode');
+                document.querySelectorAll('.editable-text').forEach(el => el.setAttribute('contenteditable', 'true'));
+            }
+
+            showToast('Archivo descargado con tus textos y fotos');
+        }
+
+        // -----------------------------------------------------------------
+        // 8. UTILIDAD DE NOTIFICACIÓN TOAST
+        // -----------------------------------------------------------------
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+
+        // Inicialización al cargar la ventana
+        window.onload = function() {
+           // loadSavedTexts();
+            initRomanticCanvas();
+            startFloatingHearts();
+            initFloatingStickers();
+        };
+    </script>
+</body>
+</html>
